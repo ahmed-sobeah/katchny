@@ -1,0 +1,30 @@
+name: katchny
+description: Katchny - AI sports discovery, coaching and form correction app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+  flutter_screenutil: ^5.9.3
+  google_fonts: ^6.2.1
+  awesome_dialog: ^3.2.1
+  image_picker: ^1.1.2
+  pin_code_fields: ^8.0.1
+  cached_network_image: ^3.4.1
+  intl: ^0.20.2
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
