@@ -2,6 +2,7 @@ import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:katchny/config/app_styles.dart';
+import 'package:katchny/config/theme_preference.dart';
 import 'package:katchny/core/utils/colors_manger.dart';
 import 'package:katchny/core/utils/routes_manger.dart';
 import 'package:katchny/database_manger/model/user_dm.dart';
@@ -36,20 +37,22 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       dialogType: DialogType.warning,
       headerAnimationLoop: false,
-      dialogBackgroundColor: ColorsManger.card,
+      dialogBackgroundColor: context.palette.card,
       title: 'Log out',
       desc: 'Are you sure you want to log out of your account?',
       btnCancelText: 'Cancel',
-      btnCancelColor: ColorsManger.border,
+      btnCancelColor: context.palette.border,
       btnCancelOnPress: () {},
       btnOkText: 'Log out',
-      btnOkColor: ColorsManger.error,
+      btnOkColor: context.palette.error,
       btnOkOnPress: onSignOut,
     ).show();
   }
 
   @override
   Widget build(BuildContext context) {
+    final appearance = ThemePreferenceScope.maybeOf(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return ListView(
       padding: REdgeInsets.fromLTRB(16, 14, 16, 24),
       children: [
@@ -58,9 +61,9 @@ class SettingsScreen extends StatelessWidget {
                 profile: profile, onPhotoTap: () => _edit(context))),
         SizedBox(height: 10.h),
         Text(profile.fullName,
-            textAlign: TextAlign.center, style: AppStyles.title),
+            textAlign: TextAlign.center, style: AppStyles.title(context)),
         Text(profile.email,
-            textAlign: TextAlign.center, style: AppStyles.subtitle),
+            textAlign: TextAlign.center, style: AppStyles.subtitle(context)),
         SizedBox(height: 24.h),
         SettingsTile(
             icon: Icons.person_outline,
@@ -87,10 +90,17 @@ class SettingsScreen extends StatelessWidget {
                 Navigator.pushNamed(context, RoutesManger.workoutHistory)),
         SettingsTile(
             icon: Icons.translate, title: 'Language', subtitle: 'English'),
-        const SettingsTile(
-            icon: Icons.dark_mode_outlined,
-            title: 'Night Mode',
-            subtitle: 'Dark appearance'),
+        SettingsTile(
+          icon: isDark ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
+          title: 'Night Mode',
+          onTap: appearance == null
+              ? null
+              : () => appearance.setNightMode(!isDark),
+          trailing: Switch(
+            value: isDark,
+            onChanged: appearance?.setNightMode,
+          ),
+        ),
         SettingsTile(
             icon: Icons.headset_mic_outlined,
             title: 'Contact Us',

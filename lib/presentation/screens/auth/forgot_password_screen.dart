@@ -1,4 +1,4 @@
-﻿import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:katchny/config/app_styles.dart';
@@ -67,7 +67,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: REdgeInsets.symmetric(horizontal: 16),
@@ -77,9 +77,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               SizedBox(height: 16.h),
               const AuthBackButton(),
               SizedBox(height: 24.h),
-              Text(StringsManger.forgotPassword, style: AppStyles.screenTitle),
+              Text(StringsManger.forgotPassword,
+                  style: AppStyles.screenTitle(context)),
               SizedBox(height: 8.h),
-              Text(StringsManger.forgotDesc, style: AppStyles.subtitle),
+              Text(StringsManger.forgotDesc,
+                  style: AppStyles.subtitle(context)),
               SizedBox(height: 32.h),
               CustomTextField(
                 controller: _emailController,

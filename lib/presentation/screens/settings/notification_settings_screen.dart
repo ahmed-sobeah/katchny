@@ -73,7 +73,7 @@ class _NotificationSettingsScreenState
                     onChanged: _saving
                         ? null
                         : (value) => _update(prefs, 'push', value))),
-            Text('Notification types', style: AppStyles.label),
+            Text('Notification types', style: AppStyles.label(context)),
             SizedBox(height: 10.h),
             for (final (key, title, icon, fallback) in _types)
               SettingsTile(
@@ -87,7 +87,7 @@ class _NotificationSettingsScreenState
             SizedBox(height: 12.h),
             Text(
                 'Preferences are saved on this device. Push delivery is unavailable in this build.',
-                style: AppStyles.subtitle,
+                style: AppStyles.subtitle(context),
                 textAlign: TextAlign.center),
           ]));
         },

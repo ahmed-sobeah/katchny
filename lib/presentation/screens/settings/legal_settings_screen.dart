@@ -61,7 +61,7 @@ class LegalSettingsScreen extends StatelessWidget {
                 size: 46.r)),
         SizedBox(height: 10.h),
         Text('Graduation project draft',
-            textAlign: TextAlign.center, style: AppStyles.subtitle),
+            textAlign: TextAlign.center, style: AppStyles.subtitle(context)),
         SizedBox(height: 18.h),
         for (final (heading, text) in sections)
           Padding(
@@ -70,9 +70,9 @@ class LegalSettingsScreen extends StatelessWidget {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Text(heading, style: AppStyles.label),
+                  Text(heading, style: AppStyles.label(context)),
                   SizedBox(height: 5.h),
-                  Text(text, style: AppStyles.subtitle),
+                  Text(text, style: AppStyles.subtitle(context)),
                 ])),
           ),
         SizedBox(height: 10.h),

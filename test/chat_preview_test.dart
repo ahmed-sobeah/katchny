@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:katchny/config/app_styles.dart';
 import 'package:katchny/core/utils/strings_manger.dart';
 import 'package:katchny/presentation/screens/chat/chat_screen.dart';
 
 void main() {
   testWidgets('Chat previews a message and its local coach reply',
       (tester) async {
-    const style = TextStyle(fontSize: 14);
-    AppStyles.title = style;
-    AppStyles.subtitle = style;
-    AppStyles.body = style;
-    AppStyles.label = style;
-
     await tester.pumpWidget(
       ScreenUtilInit(
         designSize: const Size(375, 812),

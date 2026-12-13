@@ -25,15 +25,17 @@ class ChatMessageBubble extends StatelessWidget {
                   BoxConstraints(maxWidth: constraints.maxWidth * 0.84),
               padding: REdgeInsets.symmetric(horizontal: 16, vertical: 13),
               decoration: BoxDecoration(
-                color: ColorsManger.primary,
+                color: context.palette.primary,
                 borderRadius: BorderRadius.circular(17.r),
               ),
-              child: Text(message.text, style: AppStyles.body),
+              child: Text(message.text,
+                  style: AppStyles.body(context)
+                      .copyWith(color: ColorsManger.white)),
             ),
             SizedBox(height: 5.h),
             Text(
               'You · ${DateFormat.jm().format(message.createdAt.toLocal())}',
-              style: AppStyles.subtitle.copyWith(fontSize: 10.sp),
+              style: AppStyles.subtitle(context).copyWith(fontSize: 10.sp),
             ),
           ],
         );
@@ -51,11 +53,11 @@ class ChatMessageBubble extends StatelessWidget {
               child: KatchnyChatMark(width: 27.w),
             ),
             SizedBox(width: 8.w),
-            Text('AI Fitness Coach', style: AppStyles.label),
+            Text('Katchny AI coach', style: AppStyles.label(context)),
           ],
         ),
         SizedBox(height: 10.h),
-        DetailPanel(child: Text(message.text, style: AppStyles.body)),
+        DetailPanel(child: Text(message.text, style: AppStyles.body(context))),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
@@ -67,8 +69,8 @@ class ChatMessageBubble extends StatelessWidget {
               );
             },
             icon: Icon(Icons.copy_outlined, size: 15.r),
-            label:
-                Text('Copy', style: AppStyles.label.copyWith(fontSize: 11.sp)),
+            label: Text('Copy',
+                style: AppStyles.label(context).copyWith(fontSize: 11.sp)),
           ),
         ),
       ],

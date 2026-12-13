@@ -1,3 +1,4 @@
+import 'package:katchny/core/utils/colors_manger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:katchny/config/app_styles.dart';
@@ -20,10 +21,13 @@ class DetailSection extends StatelessWidget {
         children: [
           if (sectionLabel != null) ...[
             Text(sectionLabel,
-                style: AppStyles.link.copyWith(color: const Color(0xFFAA80FF))),
+                style: AppStyles.link(context).copyWith(
+                    color: (Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0xFFAA80FF)
+                        : context.palette.accent))),
             SizedBox(height: 5.h),
           ],
-          Text(title, style: AppStyles.title),
+          Text(title, style: AppStyles.title(context)),
           SizedBox(height: 12.h),
           child,
         ],

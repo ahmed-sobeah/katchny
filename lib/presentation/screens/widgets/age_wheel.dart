@@ -41,13 +41,13 @@ class _AgeWheelState extends State<AgeWheel> {
   TextStyle _styleFor(int distance) {
     switch (distance) {
       case 0:
-        return AppStyles.title
-            .copyWith(color: ColorsManger.primary, fontSize: 24.sp);
+        return AppStyles.title(context)
+            .copyWith(color: context.palette.primary, fontSize: 24.sp);
       case 1:
-        return AppStyles.body.copyWith(fontSize: 16.sp);
+        return AppStyles.body(context).copyWith(fontSize: 16.sp);
       default:
-        return AppStyles.body
-            .copyWith(fontSize: 13.sp, color: ColorsManger.faded);
+        return AppStyles.body(context)
+            .copyWith(fontSize: 13.sp, color: context.palette.faded);
     }
   }
 

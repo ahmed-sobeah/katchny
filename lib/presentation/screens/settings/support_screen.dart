@@ -15,13 +15,13 @@ class SupportScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Contact Support')),
       body: SafeArea(
           child: ListView(padding: REdgeInsets.all(20), children: [
-        Text('Need help with KATCHNY?', style: AppStyles.subtitle),
+        Text('Need help with KATCHNY?', style: AppStyles.subtitle(context)),
         SizedBox(height: 22.h),
         CircleAvatar(
           radius: 42.r,
-          backgroundColor: ColorsManger.card,
+          backgroundColor: context.palette.card,
           child: Icon(Icons.headset_mic_outlined,
-              color: ColorsManger.primary, size: 35.r),
+              color: context.palette.primary, size: 35.r),
         ),
         SizedBox(height: 22.h),
         SettingsTile(

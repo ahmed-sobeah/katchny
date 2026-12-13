@@ -13,9 +13,9 @@ class DetailPanel extends StatelessWidget {
     return Container(
       padding: padding ?? REdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: ColorsManger.card,
+        color: context.palette.card,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: ColorsManger.border),
+        border: Border.all(color: context.palette.border),
       ),
       child: child,
     );

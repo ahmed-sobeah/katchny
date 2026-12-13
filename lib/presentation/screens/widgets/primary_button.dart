@@ -26,9 +26,9 @@ class PrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: ColorsManger.primary,
+          backgroundColor: context.palette.primary,
           disabledBackgroundColor:
-              isLoading ? ColorsManger.primary : ColorsManger.disabled,
+              isLoading ? context.palette.primary : context.palette.disabled,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
@@ -52,8 +52,9 @@ class PrimaryButton extends StatelessWidget {
                   ],
                   Text(
                     label,
-                    style: AppStyles.button.copyWith(
-                      color: disabled ? ColorsManger.hint : ColorsManger.white,
+                    style: AppStyles.button(context).copyWith(
+                      color:
+                          disabled ? context.palette.hint : ColorsManger.white,
                     ),
                   ),
                 ],

@@ -21,13 +21,13 @@ class DangerButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: ColorsManger.error,
+          backgroundColor: context.palette.error,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
           ),
         ),
-        child: Text(label, style: AppStyles.button),
+        child: Text(label, style: AppStyles.button(context)),
       ),
     );
   }

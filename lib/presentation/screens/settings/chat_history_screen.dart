@@ -56,7 +56,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       title: 'Clear Chat History?',
       desc: 'Delete all preview conversations saved on this device.',
       btnCancelOnPress: () {},
-      btnOkColor: ColorsManger.error,
+      btnOkColor: context.palette.error,
       btnOkText: 'Clear history',
       btnOkOnPress: _clear,
     ).show();
@@ -80,7 +80,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
               child: ListView(padding: REdgeInsets.all(20), children: [
             Text(
                 'View previous conversations with your AI fitness coach on this device.',
-                style: AppStyles.subtitle),
+                style: AppStyles.subtitle(context)),
             SizedBox(height: 14.h),
             if (threads.isEmpty)
               const SettingsTile(

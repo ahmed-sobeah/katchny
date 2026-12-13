@@ -12,13 +12,14 @@ class PlaceholderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       appBar: AppBar(
-        backgroundColor: ColorsManger.background,
-        title: Text(title, style: AppStyles.label),
+        backgroundColor: context.palette.background,
+        title: Text(title, style: AppStyles.label(context)),
       ),
       body: Center(
-        child: Text(StringsManger.comingSoon, style: AppStyles.subtitle),
+        child:
+            Text(StringsManger.comingSoon, style: AppStyles.subtitle(context)),
       ),
     );
   }

@@ -16,7 +16,7 @@ class HomeCoachCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final rate = coach.rateEgp;
     return Material(
-      color: ColorsManger.card,
+      color: context.palette.card,
       borderRadius: BorderRadius.circular(12.r),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -33,10 +33,10 @@ class HomeCoachCard extends StatelessWidget {
                   child: CatalogPhoto(
                     remoteUrl: coach.photoUrl,
                     assetPath: AssetsManger.coachPhoto(coach.id),
-                    placeholder: const ColoredBox(
-                      color: ColorsManger.field,
-                      child:
-                          Icon(Icons.person_outline, color: ColorsManger.grey),
+                    placeholder: ColoredBox(
+                      color: context.palette.field,
+                      child: Icon(Icons.person_outline,
+                          color: context.palette.grey),
                     ),
                   ),
                 ),
@@ -46,14 +46,16 @@ class HomeCoachCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(coach.name, style: AppStyles.label),
+                    Text(coach.name, style: AppStyles.label(context)),
                     SizedBox(height: 2.h),
                     Text(coach.specialty,
-                        style: AppStyles.subtitle.copyWith(fontSize: 11.sp)),
+                        style: AppStyles.subtitle(context)
+                            .copyWith(fontSize: 11.sp)),
                     if (coach.location.isNotEmpty) ...[
                       SizedBox(height: 4.h),
                       Text(coach.location,
-                          style: AppStyles.subtitle.copyWith(fontSize: 11.sp)),
+                          style: AppStyles.subtitle(context)
+                              .copyWith(fontSize: 11.sp)),
                     ],
                   ],
                 ),
@@ -64,11 +66,12 @@ class HomeCoachCard extends StatelessWidget {
                 children: [
                   if (rate != null)
                     Text('$rate EGP/session',
-                        style: AppStyles.subtitle.copyWith(fontSize: 10.sp)),
+                        style: AppStyles.subtitle(context)
+                            .copyWith(fontSize: 10.sp)),
                   TextButton(
                     onPressed: onOpen,
                     style: TextButton.styleFrom(
-                      backgroundColor: ColorsManger.primary,
+                      backgroundColor: context.palette.primary,
                       foregroundColor: ColorsManger.white,
                       padding:
                           REdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -76,7 +79,8 @@ class HomeCoachCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6.r)),
                     ),
                     child: Text(coach.isDemo ? 'View demo' : 'Book now',
-                        style: AppStyles.label.copyWith(fontSize: 11.sp)),
+                        style:
+                            AppStyles.label(context).copyWith(fontSize: 11.sp)),
                   ),
                 ],
               ),

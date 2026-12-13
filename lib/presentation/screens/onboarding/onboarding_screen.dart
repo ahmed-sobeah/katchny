@@ -74,7 +74,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           width: active ? 24.w : 8.w,
           height: 8.h,
           decoration: BoxDecoration(
-            color: active ? ColorsManger.primary : ColorsManger.faded,
+            color: active ? context.palette.primary : context.palette.faded,
             borderRadius: BorderRadius.circular(8.r),
           ),
         );
@@ -102,13 +102,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Text(
             item.title,
             textAlign: TextAlign.center,
-            style: AppStyles.onboardingTitle,
+            style: AppStyles.onboardingTitle(context),
           ),
           SizedBox(height: 12.h),
           Text(
             item.description,
             textAlign: TextAlign.center,
-            style: AppStyles.subtitle,
+            style: AppStyles.subtitle(context),
           ),
         ],
       ),
@@ -118,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: REdgeInsets.symmetric(horizontal: 16),
@@ -132,10 +132,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   children: [
                     _page == 0
                         ? SizedBox(width: 40.r)
-                        : AuthBackButton(onPressed: () => _animateTo(_page - 1)),
+                        : AuthBackButton(
+                            onPressed: () => _animateTo(_page - 1)),
                     TextButton(
                       onPressed: _finish,
-                      child: Text(StringsManger.skip, style: AppStyles.link),
+                      child: Text(StringsManger.skip,
+                          style: AppStyles.link(context)),
                     ),
                   ],
                 ),

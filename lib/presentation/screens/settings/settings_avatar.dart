@@ -27,13 +27,13 @@ class SettingsAvatar extends StatelessWidget {
                   remoteUrl: profile.photoUrl ?? '',
                   assetPath: null,
                   placeholder: ColoredBox(
-                    color: ColorsManger.card,
+                    color: context.palette.card,
                     child: Center(
                         child: Text(
                             name.isEmpty
                                 ? 'K'
                                 : name.characters.first.toUpperCase(),
-                            style: AppStyles.screenTitle)),
+                            style: AppStyles.screenTitle(context))),
                   ),
                 ),
           )),
@@ -45,7 +45,7 @@ class SettingsAvatar extends StatelessWidget {
                 tooltip: 'Change profile image',
                 onPressed: onPhotoTap,
                 style: IconButton.styleFrom(
-                    backgroundColor: ColorsManger.card,
+                    backgroundColor: context.palette.card,
                     foregroundColor: ColorsManger.white),
                 icon: Icon(Icons.photo_camera_outlined, size: 17.r),
               ),

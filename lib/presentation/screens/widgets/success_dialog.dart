@@ -19,11 +19,11 @@ class SuccessDialog {
       builder: (dialogContext) => PopScope(
         canPop: false,
         child: Dialog(
-          backgroundColor: ColorsManger.card,
+          backgroundColor: context.palette.card,
           insetPadding: REdgeInsets.symmetric(horizontal: 16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
-            side: const BorderSide(color: ColorsManger.border),
+            side: BorderSide(color: context.palette.border),
           ),
           child: Padding(
             padding: REdgeInsets.all(24),
@@ -35,22 +35,23 @@ class SuccessDialog {
                   height: 96.r,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: ColorsManger.primary, width: 2),
+                    border:
+                        Border.all(color: context.palette.primary, width: 2),
                   ),
                   child: Icon(Icons.check_rounded,
-                      color: ColorsManger.primary, size: 48.r),
+                      color: context.palette.primary, size: 48.r),
                 ),
                 SizedBox(height: 16.h),
                 Text(
                   title,
-                  style: AppStyles.screenTitle
-                      .copyWith(color: ColorsManger.primary),
+                  style: AppStyles.screenTitle(context)
+                      .copyWith(color: context.palette.primary),
                 ),
                 SizedBox(height: 12.h),
                 Text(
                   message,
                   textAlign: TextAlign.center,
-                  style: AppStyles.subtitle,
+                  style: AppStyles.subtitle(context),
                 ),
                 SizedBox(height: 24.h),
                 PrimaryButton(label: buttonText, onPressed: onPressed),

@@ -25,10 +25,11 @@ class GenderCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         height: 96.h,
         decoration: BoxDecoration(
-          color: selected ? ColorsManger.primary : ColorsManger.background,
+          color:
+              selected ? context.palette.primary : context.palette.background,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: selected ? ColorsManger.primary : ColorsManger.border,
+            color: selected ? context.palette.primary : context.palette.border,
           ),
         ),
         child: Column(
@@ -36,12 +37,12 @@ class GenderCard extends StatelessWidget {
           children: [
             Icon(icon,
                 size: 32.r,
-                color: selected ? ColorsManger.white : ColorsManger.grey),
+                color: selected ? ColorsManger.white : context.palette.grey),
             SizedBox(height: 8.h),
             Text(
               label,
-              style: AppStyles.label.copyWith(
-                color: selected ? ColorsManger.white : ColorsManger.grey,
+              style: AppStyles.label(context).copyWith(
+                color: selected ? ColorsManger.white : context.palette.grey,
               ),
             ),
           ],

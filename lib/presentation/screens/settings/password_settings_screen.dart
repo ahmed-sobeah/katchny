@@ -80,10 +80,10 @@ class _PasswordSettingsScreenState extends State<PasswordSettingsScreen> {
           child: ListView(
         padding: REdgeInsets.all(16),
         children: [
-          Text('Set a New Password', style: AppStyles.screenTitle),
+          Text('Set a New Password', style: AppStyles.screenTitle(context)),
           SizedBox(height: 8.h),
           Text('Choose a password that differs from your current password.',
-              style: AppStyles.subtitle),
+              style: AppStyles.subtitle(context)),
           SizedBox(height: 22.h),
           CustomTextField(
               controller: _current,
@@ -100,7 +100,7 @@ class _PasswordSettingsScreenState extends State<PasswordSettingsScreen> {
               isPassword: true),
           SizedBox(height: 8.h),
           Text('At least 8 characters and one special character.',
-              style: AppStyles.subtitle),
+              style: AppStyles.subtitle(context)),
           SizedBox(height: 14.h),
           CustomTextField(
               controller: _confirm,

@@ -49,7 +49,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (widget.label != null) ...[
-          Text(widget.label!, style: AppStyles.label),
+          Text(widget.label!, style: AppStyles.label(context)),
           SizedBox(height: 8.h),
         ],
         TextField(
@@ -58,17 +58,18 @@ class _CustomTextFieldState extends State<CustomTextField> {
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
           onChanged: widget.onChanged,
-          style: AppStyles.body,
-          cursorColor: ColorsManger.primary,
+          style: AppStyles.body(context),
+          cursorColor: context.palette.primary,
           decoration: InputDecoration(
             hintText: widget.hint,
-            hintStyle: AppStyles.hint,
+            hintStyle: AppStyles.hint(context),
             filled: true,
-            fillColor: ColorsManger.field,
+            fillColor: context.palette.field,
             contentPadding: REdgeInsets.symmetric(horizontal: 16, vertical: 16),
             prefixIcon: widget.prefixIcon == null
                 ? null
-                : Icon(widget.prefixIcon, color: ColorsManger.grey, size: 22.r),
+                : Icon(widget.prefixIcon,
+                    color: context.palette.grey, size: 22.r),
             suffixIcon: widget.isPassword
                 ? IconButton(
                     onPressed: () => setState(() => _obscure = !_obscure),
@@ -76,14 +77,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       _obscure
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: ColorsManger.grey,
+                      color: context.palette.grey,
                       size: 22.r,
                     ),
                   )
                 : null,
-            enabledBorder: _border(ColorsManger.border),
-            focusedBorder: _border(ColorsManger.primary),
-            border: _border(ColorsManger.border),
+            enabledBorder: _border(context.palette.border),
+            focusedBorder: _border(context.palette.primary),
+            border: _border(context.palette.border),
           ),
         ),
       ],

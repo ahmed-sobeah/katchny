@@ -31,16 +31,20 @@ class SettingsTile extends StatelessWidget {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
           contentPadding: REdgeInsets.symmetric(horizontal: 14, vertical: 3),
-          leading: Icon(icon, color: const Color(0xFFA271FF), size: 23.r),
-          title: Text(title, style: AppStyles.label),
+          leading: Icon(icon,
+              color: (Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xFFA271FF)
+                  : context.palette.grey),
+              size: 23.r),
+          title: Text(title, style: AppStyles.label(context)),
           subtitle: description == null
               ? null
               : Text(description,
-                  style: AppStyles.subtitle.copyWith(fontSize: 12.sp)),
+                  style: AppStyles.subtitle(context).copyWith(fontSize: 12.sp)),
           trailing: trailing ??
               (onTap == null
                   ? null
-                  : const Icon(Icons.chevron_right, color: ColorsManger.grey)),
+                  : Icon(Icons.chevron_right, color: context.palette.grey)),
           onTap: onTap,
         ),
       ),

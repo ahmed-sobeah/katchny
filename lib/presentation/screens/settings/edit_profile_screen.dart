@@ -1,3 +1,4 @@
+import 'package:katchny/core/utils/colors_manger.dart';
 import 'dart:typed_data';
 
 import 'package:awesome_dialog/awesome_dialog.dart';
@@ -65,7 +66,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       context: context,
       dialogType: DialogType.noHeader,
       body: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text('Change Image', style: AppStyles.title),
+        Text('Change Image', style: AppStyles.title(context)),
         ListTile(
             leading: const Icon(Icons.camera_alt_outlined),
             title: const Text('Camera'),
@@ -217,15 +218,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             onPhotoTap: _saving ? null : _photoOptions,
             preview: bytes == null
                 ? (_removePhoto
-                    ? const ColoredBox(
-                        color: Color(0xFF131823),
+                    ? ColoredBox(
+                        color: context.palette.card,
                         child: Icon(Icons.person_outline))
                     : null)
                 : Image.memory(bytes, fit: BoxFit.cover),
           )),
           SizedBox(height: 10.h),
           Text(widget.profile.email,
-              style: AppStyles.subtitle, textAlign: TextAlign.center),
+              style: AppStyles.subtitle(context), textAlign: TextAlign.center),
           SizedBox(height: 20.h),
           CustomTextField(controller: _name, label: 'Name', hint: 'Your name'),
           SizedBox(height: 12.h),

@@ -26,12 +26,13 @@ class CoachListingCard extends StatelessWidget {
       color: const Color(0xFF231744),
       child: Center(
         child: Text(initials,
-            style: AppStyles.screenTitle.copyWith(fontSize: 36.sp)),
+            style: AppStyles.screenTitle(context)
+                .copyWith(fontSize: 36.sp, color: ColorsManger.white)),
       ),
     );
 
     return Material(
-      color: ColorsManger.card,
+      color: context.palette.card,
       borderRadius: BorderRadius.circular(12.r),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -55,15 +56,15 @@ class CoachListingCard extends StatelessWidget {
                       top: 8.h,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: ColorsManger.background,
+                          color: context.palette.background,
                           borderRadius: BorderRadius.circular(20.r),
                         ),
                         child: Padding(
                           padding:
                               REdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           child: Text('Demo',
-                              style:
-                                  AppStyles.subtitle.copyWith(fontSize: 10.sp)),
+                              style: AppStyles.subtitle(context)
+                                  .copyWith(fontSize: 10.sp)),
                         ),
                       ),
                     ),
@@ -76,26 +77,28 @@ class CoachListingCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(coach.name,
-                      style: AppStyles.label,
+                      style: AppStyles.label(context),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
                   Text(coach.specialty,
-                      style: AppStyles.subtitle.copyWith(fontSize: 12.sp),
+                      style:
+                          AppStyles.subtitle(context).copyWith(fontSize: 12.sp),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
                   SizedBox(height: 6.h),
                   Row(children: [
                     Icon(Icons.place_outlined,
-                        color: ColorsManger.grey, size: 13.r),
+                        color: context.palette.grey, size: 13.r),
                     SizedBox(width: 4.w),
                     Expanded(
                         child: Text(coach.location,
-                            style: AppStyles.subtitle.copyWith(fontSize: 11.sp),
+                            style: AppStyles.subtitle(context)
+                                .copyWith(fontSize: 11.sp),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis)),
                   ]),
                   SizedBox(height: 7.h),
-                  const Divider(color: ColorsManger.border, height: 1),
+                  Divider(color: context.palette.border, height: 1),
                   SizedBox(height: 6.h),
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
@@ -104,12 +107,12 @@ class CoachListingCard extends StatelessWidget {
                     children: [
                       if (coach.rateEgp != null)
                         Text('${coach.rateEgp} EGP',
-                            style:
-                                AppStyles.subtitle.copyWith(fontSize: 11.sp)),
+                            style: AppStyles.subtitle(context)
+                                .copyWith(fontSize: 11.sp)),
                       TextButton(
                         onPressed: onOpen,
                         style: TextButton.styleFrom(
-                          backgroundColor: ColorsManger.primary,
+                          backgroundColor: context.palette.primary,
                           foregroundColor: ColorsManger.white,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8.r)),
@@ -117,7 +120,8 @@ class CoachListingCard extends StatelessWidget {
                               horizontal: 10, vertical: 4),
                         ),
                         child: Text(coach.isDemo ? 'View' : 'Book',
-                            style: AppStyles.label.copyWith(fontSize: 11.sp)),
+                            style: AppStyles.label(context)
+                                .copyWith(fontSize: 11.sp)),
                       ),
                     ],
                   ),

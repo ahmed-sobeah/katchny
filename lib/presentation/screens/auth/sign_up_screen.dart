@@ -113,7 +113,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -126,7 +126,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               SizedBox(height: 16.h),
               Text(
                 StringsManger.createYourAccount,
-                style: AppStyles.screenTitle,
+                style: AppStyles.screenTitle(context),
               ),
               SizedBox(height: 24.h),
               Row(
@@ -189,7 +189,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   padding: REdgeInsets.only(top: 4),
                   child: Text(
                     StringsManger.passwordMismatch,
-                    style: AppStyles.error,
+                    style: AppStyles.error(context),
                   ),
                 ),
               SizedBox(height: 24.h),
@@ -202,7 +202,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               Center(
                 child: Text(
                   StringsManger.joinSocial,
-                  style: AppStyles.subtitle,
+                  style: AppStyles.subtitle(context),
                 ),
               ),
               SizedBox(height: 16.h),

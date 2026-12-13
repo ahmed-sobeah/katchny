@@ -15,7 +15,7 @@ class SocialLoginRow extends StatelessWidget {
   final VoidCallback onGoogle;
   final VoidCallback onApple;
 
-  Widget _item(String asset, VoidCallback onTap) {
+  Widget _item(BuildContext context, String asset, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       customBorder: const CircleBorder(),
@@ -25,10 +25,11 @@ class SocialLoginRow extends StatelessWidget {
         padding: REdgeInsets.all(11),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: ColorsManger.field,
-          border: Border.all(color: ColorsManger.border),
+          color: context.palette.field,
+          border: Border.all(color: context.palette.border),
         ),
-        child: Image.asset(asset),
+        child: Image.asset(asset,
+            color: asset == AssetsManger.apple ? context.palette.text : null),
       ),
     );
   }
@@ -38,11 +39,11 @@ class SocialLoginRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _item(AssetsManger.facebook, onFacebook),
+        _item(context, AssetsManger.facebook, onFacebook),
         SizedBox(width: 16.w),
-        _item(AssetsManger.google, onGoogle),
+        _item(context, AssetsManger.google, onGoogle),
         SizedBox(width: 16.w),
-        _item(AssetsManger.apple, onApple),
+        _item(context, AssetsManger.apple, onApple),
       ],
     );
   }

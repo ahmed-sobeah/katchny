@@ -71,7 +71,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
     final email = FirebaseAuth.instance.currentUser?.email;
     final busy = _working != null;
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: ListView(
           padding: REdgeInsets.all(20),
@@ -80,17 +80,19 @@ class _VerifyScreenState extends State<VerifyScreen> {
             Center(
               child: CircleAvatar(
                 radius: 35.r,
-                backgroundColor: ColorsManger.card,
+                backgroundColor: context.palette.card,
                 child: Icon(Icons.mark_email_unread_outlined,
-                    color: ColorsManger.primary, size: 32.r),
+                    color: context.palette.primary, size: 32.r),
               ),
             ),
             SizedBox(height: 18.h),
             Text(StringsManger.verifyEmailTitle,
-                textAlign: TextAlign.center, style: AppStyles.screenTitle),
+                textAlign: TextAlign.center,
+                style: AppStyles.screenTitle(context)),
             SizedBox(height: 8.h),
             if (email != null && email.isNotEmpty) ...[
-              Text(email, textAlign: TextAlign.center, style: AppStyles.label),
+              Text(email,
+                  textAlign: TextAlign.center, style: AppStyles.label(context)),
               SizedBox(height: 8.h),
             ],
             Text(
@@ -98,7 +100,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
                   ? StringsManger.verifyEmailSentPrompt
                   : StringsManger.verifyEmailPrompt,
               textAlign: TextAlign.center,
-              style: AppStyles.subtitle,
+              style: AppStyles.subtitle(context),
             ),
             SizedBox(height: 26.h),
             if (_sent) ...[

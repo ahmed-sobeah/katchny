@@ -79,12 +79,12 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget _buildDivider() {
     return Row(
       children: [
-        const Expanded(child: Divider(color: ColorsManger.border)),
+        Expanded(child: Divider(color: context.palette.border)),
         Padding(
           padding: REdgeInsets.symmetric(horizontal: 12),
-          child: Text(StringsManger.or, style: AppStyles.subtitle),
+          child: Text(StringsManger.or, style: AppStyles.subtitle(context)),
         ),
-        const Expanded(child: Divider(color: ColorsManger.border)),
+        Expanded(child: Divider(color: context.palette.border)),
       ],
     );
   }
@@ -96,16 +96,18 @@ class _SignInScreenState extends State<SignInScreen> {
         Text(
           StringsManger.agreePrefix,
           textAlign: TextAlign.center,
-          style: AppStyles.subtitle,
+          style: AppStyles.subtitle(context),
         ),
         GestureDetector(
           onTap: () => Navigator.pushNamed(context, RoutesManger.terms),
-          child: Text(StringsManger.termsOfService, style: AppStyles.link),
+          child: Text(StringsManger.termsOfService,
+              style: AppStyles.link(context)),
         ),
-        Text(StringsManger.and, style: AppStyles.subtitle),
+        Text(StringsManger.and, style: AppStyles.subtitle(context)),
         GestureDetector(
           onTap: () => Navigator.pushNamed(context, RoutesManger.privacy),
-          child: Text(StringsManger.privacyPolicy, style: AppStyles.link),
+          child:
+              Text(StringsManger.privacyPolicy, style: AppStyles.link(context)),
         ),
       ],
     );
@@ -114,7 +116,7 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -123,17 +125,18 @@ class _SignInScreenState extends State<SignInScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 40.h),
-              Text(StringsManger.signIn, style: AppStyles.screenTitle),
+              Text(StringsManger.signIn, style: AppStyles.screenTitle(context)),
               SizedBox(height: 4.h),
               Row(
                 children: [
-                  Text(StringsManger.newUser, style: AppStyles.subtitle),
+                  Text(StringsManger.newUser,
+                      style: AppStyles.subtitle(context)),
                   GestureDetector(
                     onTap: () =>
                         Navigator.pushNamed(context, RoutesManger.signUp),
                     child: Text(
                       StringsManger.createAnAccount,
-                      style: AppStyles.label,
+                      style: AppStyles.label(context),
                     ),
                   ),
                 ],
@@ -166,7 +169,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       Navigator.pushNamed(context, RoutesManger.forgotPassword),
                   child: Text(
                     StringsManger.forgotPassword,
-                    style: AppStyles.link,
+                    style: AppStyles.link(context),
                   ),
                 ),
               ),
@@ -188,7 +191,7 @@ class _SignInScreenState extends State<SignInScreen> {
               Center(
                 child: Text(
                   StringsManger.joinSocial,
-                  style: AppStyles.subtitle,
+                  style: AppStyles.subtitle(context),
                 ),
               ),
               SizedBox(height: 16.h),

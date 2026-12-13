@@ -31,7 +31,9 @@ class RadioOptionTile extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: selected ? ColorsManger.primary : ColorsManger.border,
+                  color: selected
+                      ? context.palette.primary
+                      : context.palette.border,
                   width: 2,
                 ),
               ),
@@ -40,9 +42,9 @@ class RadioOptionTile extends StatelessWidget {
                       child: Container(
                         width: 12.r,
                         height: 12.r,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: ColorsManger.primary,
+                          color: context.palette.primary,
                         ),
                       ),
                     )
@@ -52,10 +54,12 @@ class RadioOptionTile extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppStyles.label.copyWith(fontSize: 16.sp)),
+                Text(title,
+                    style: AppStyles.label(context).copyWith(fontSize: 16.sp)),
                 if (subtitle != null)
                   Text(subtitle!,
-                      style: AppStyles.subtitle.copyWith(fontSize: 12.sp)),
+                      style: AppStyles.subtitle(context)
+                          .copyWith(fontSize: 12.sp)),
               ],
             ),
           ],

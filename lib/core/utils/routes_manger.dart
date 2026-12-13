@@ -1,3 +1,4 @@
+import 'package:katchny/presentation/screens/live_coach/live_coach_setup_screen.dart';
 import 'package:katchny/database_manger/model/chat_thread_dm.dart';
 import 'package:katchny/presentation/screens/settings/chat_history_screen.dart';
 import 'package:katchny/presentation/screens/settings/edit_profile_screen.dart';
@@ -51,6 +52,7 @@ class RoutesManger {
   static const String findCoaches = '/coaches/find';
   static const String coachDetails = '/coaches/details';
   static const String coachApplication = '/coaches/apply';
+  static const String liveCoach = '/ai/live-coach';
   static const String chat = '/chat';
   static const String home = '/home';
   static const String coachHome = '/coach-home';
@@ -156,6 +158,10 @@ class RoutesManger {
             ),
         };
         return MaterialPageRoute(builder: (context) => page);
+      case liveCoach:
+        return MaterialPageRoute(
+          builder: (context) => const LiveCoachSetupScreen(),
+        );
       case chat:
         final profile = UserDm.currentUser;
         if (profile != null) {

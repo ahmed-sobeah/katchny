@@ -82,14 +82,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         TextField(
           onChanged: (value) =>
               setState(() => _search = value.trim().toLowerCase()),
-          style: AppStyles.body,
+          style: AppStyles.body(context),
           decoration: InputDecoration(
             hintText: 'Search by sport, coach or location',
-            hintStyle: AppStyles.subtitle,
-            prefixIcon: const Icon(Icons.search, color: ColorsManger.grey),
+            hintStyle: AppStyles.subtitle(context),
+            prefixIcon: Icon(Icons.search, color: context.palette.grey),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.r),
-              borderSide: const BorderSide(color: ColorsManger.border),
+              borderSide: BorderSide(color: context.palette.border),
             ),
             border:
                 OutlineInputBorder(borderRadius: BorderRadius.circular(10.r)),
@@ -102,7 +102,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
           children: [
             Expanded(
                 child: Text(_search.isEmpty ? 'Explore coaches' : 'Coaches',
-                    style: AppStyles.title)),
+                    style: AppStyles.title(context))),
             if (_search.isEmpty)
               TextButton(
                   onPressed: widget.onOpenCoaches,
@@ -130,19 +130,19 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
     return Row(children: [
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(greeting, style: AppStyles.title),
+          Text(greeting, style: AppStyles.title(context)),
           if (firstName.isNotEmpty)
             Text(firstName,
-                style:
-                    AppStyles.title.copyWith(color: const Color(0xFFAE86FF))),
+                style: AppStyles.title(context)
+                    .copyWith(color: context.palette.accent)),
           SizedBox(height: 5.h),
-          Text('Small steps. Big results.', style: AppStyles.subtitle),
+          Text('Small steps. Big results.', style: AppStyles.subtitle(context)),
         ]),
       ),
       IconButton(
         onPressed: _openBookings,
         tooltip: 'My bookings',
-        icon: const Icon(Icons.event_note_outlined, color: ColorsManger.grey),
+        icon: Icon(Icons.event_note_outlined, color: context.palette.grey),
       ),
       IconButton(
         onPressed: widget.onOpenSettings,
@@ -154,8 +154,9 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
               remoteUrl: profile.photoUrl ?? '',
               assetPath: null,
               placeholder: ColoredBox(
-                color: ColorsManger.card,
-                child: Center(child: Text(initial, style: AppStyles.label)),
+                color: context.palette.card,
+                child: Center(
+                    child: Text(initial, style: AppStyles.label(context))),
               ),
             ),
           ),
@@ -171,7 +172,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         if (snapshot.hasError) {
           return DetailPanel(
               child: Text('Could not load your bookings.',
-                  style: AppStyles.subtitle));
+                  style: AppStyles.subtitle(context)));
         }
         if (!snapshot.hasData) {
           return const DetailPanel(child: LinearProgressIndicator());
@@ -183,16 +184,17 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         if (next == null) {
           return DetailPanel(
             child: Row(children: [
-              const Icon(Icons.event_available_outlined,
-                  color: ColorsManger.primary),
+              Icon(Icons.event_available_outlined,
+                  color: context.palette.primary),
               SizedBox(width: 12.w),
               Expanded(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('No upcoming sessions', style: AppStyles.label),
+                      Text('No upcoming sessions',
+                          style: AppStyles.label(context)),
                       Text('Find a coach to book your first session.',
-                          style: AppStyles.subtitle),
+                          style: AppStyles.subtitle(context)),
                     ]),
               ),
               IconButton(
@@ -203,24 +205,36 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
           );
         }
         final date = next.startsAt.toLocal();
+        final isLight = Theme.of(context).brightness == Brightness.light;
+        final dateTextColor = isLight
+            ? context.palette.text
+            : Theme.of(context).colorScheme.onPrimary;
         return DetailPanel(
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Next session',
-                style: AppStyles.link.copyWith(color: const Color(0xFFAE86FF))),
+                style: AppStyles.link(context)
+                    .copyWith(color: context.palette.accent)),
             SizedBox(height: 10.h),
             Row(children: [
               Container(
                 padding: REdgeInsets.symmetric(horizontal: 14, vertical: 9),
                 decoration: BoxDecoration(
-                  color: ColorsManger.primary,
+                  color: isLight
+                      ? context.palette.background
+                      : context.palette.primary,
+                  border: isLight
+                      ? Border.all(color: context.palette.border)
+                      : null,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Column(children: [
                   Text(DateFormat.d().format(date),
-                      style: AppStyles.screenTitle),
+                      style: AppStyles.screenTitle(context)
+                          .copyWith(color: dateTextColor)),
                   Text(DateFormat.MMM().format(date).toUpperCase(),
-                      style: AppStyles.label),
+                      style: AppStyles.label(context)
+                          .copyWith(color: dateTextColor)),
                 ]),
               ),
               SizedBox(width: 14.w),
@@ -232,15 +246,15 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                           next.coachName.isEmpty
                               ? 'Coaching session'
                               : 'Session with ${next.coachName}',
-                          style: AppStyles.label),
+                          style: AppStyles.label(context)),
                       SizedBox(height: 4.h),
                       Text(DateFormat.EEEE().add_jm().format(date),
-                          style: AppStyles.subtitle),
+                          style: AppStyles.subtitle(context)),
                     ]),
               ),
             ]),
             SizedBox(height: 8.h),
-            const Divider(color: ColorsManger.border),
+            Divider(color: context.palette.border),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
@@ -256,7 +270,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         stream: _sports,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Text('Could not load sports.', style: AppStyles.subtitle);
+            return Text('Could not load sports.',
+                style: AppStyles.subtitle(context));
           }
           final sports = snapshot.data;
           if (sports == null) return const LinearProgressIndicator();
@@ -265,10 +280,11 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Sports', style: AppStyles.title),
+                Text('Sports', style: AppStyles.title(context)),
                 SizedBox(height: 8.h),
                 if (results.isEmpty)
-                  Text('No matching sports.', style: AppStyles.subtitle),
+                  Text('No matching sports.',
+                      style: AppStyles.subtitle(context)),
                 for (final sport in results)
                   Padding(
                     padding: REdgeInsets.only(bottom: 8),
@@ -290,7 +306,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         stream: _coaches,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Text('Could not load coaches.', style: AppStyles.subtitle);
+            return Text('Could not load coaches.',
+                style: AppStyles.subtitle(context));
           }
           final coaches = snapshot.data;
           if (coaches == null) return const LinearProgressIndicator();
@@ -299,7 +316,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
               : coaches.where((coach) => _matches(
                   '${coach.name} ${coach.specialty} ${coach.location}'));
           if (results.isEmpty) {
-            return Text('No matching coaches.', style: AppStyles.subtitle);
+            return Text('No matching coaches.',
+                style: AppStyles.subtitle(context));
           }
           return Column(children: [
             for (final coach in results)

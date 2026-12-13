@@ -17,9 +17,10 @@ class AuthBackButton extends StatelessWidget {
         height: 40.r,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: ColorsManger.border),
+          border: Border.all(color: context.palette.border),
         ),
-        child: Icon(Icons.chevron_left, color: ColorsManger.white, size: 24.r),
+        child:
+            Icon(Icons.chevron_left, color: context.palette.text, size: 24.r),
       ),
     );
   }

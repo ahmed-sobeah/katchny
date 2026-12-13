@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font:
+    16px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  margin: 0;
+  color-scheme: dark;
+  --page: #080b11;
+  --ink: #f7f8fc;
+  --surface: #121722;
+  --reply: #212735;
+  --field: #10151f;
+  --accent: #a78aff;
+  --muted: #a7afbf;
+  --shadow: #0009;
+  --purple: #6020ff;
+  --border: 1px solid #252b39;
+}
+header,
+footer {
+  border-bottom: var(--border);
+}
+nav,
+main {
+  width: min(1200px, 90%);
+  margin: auto;
+}
+nav,
+nav div,
+.hero,
+.steps,
+#filters,
+#chat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+nav {
+  height: 84px;
+}
+nav div {
+  gap: 36px;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+}
+.brand {
+  font-size: 26px;
+  font-weight: 800;
+  font-style: italic;
+  color: #7943ff;
+}
+.active:not(.btn) {
+  border-bottom: 3px solid var(--purple);
+}
+button,
+.btn,
+.outline,
+input,
+select {
+  font: inherit;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 9px;
+  border: 0;
+  background: var(--purple);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+}
+button:hover,
+.btn:hover,
+.outline:hover {
+  background: #743dff;
+}
+.outline,
+select,
+input {
+  background: var(--field);
+  color: var(--ink);
+  border: var(--border);
+}
+input {
+  width: 100%;
+  cursor: text;
+  font-weight: 400;
+}
+main {
+  padding: 48px 0 100px;
+  min-height: 80vh;
+}
+.hero {
+  min-height: 490px;
+}
+.hero img {
+  width: 42%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 28px;
+}
+.hero h1 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  letter-spacing: -0.055em;
+}
+.hero p {
+  margin-bottom: 38px;
+}
+em,
+i,
+h2 a,
+.auth a {
+  color: var(--accent);
+  font-style: normal;
+}
+em {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+h1 {
+  font-size: 44px;
+  line-height: 1.12;
+  margin: 20px 0;
+  letter-spacing: -0.035em;
+}
+p,
+footer {
+  color: var(--muted);
+}
+h2 {
+  margin: 60px 0 22px;
+  font-size: 28px;
+}
+h2 a,
+.sport span,
+#close,
+.close {
+  float: right;
+  font-size: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.sport,
+.banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  display: block;
+  aspect-ratio: 1/1.13;
+  background: #131823;
+  color: white;
+}
+.sport img,
+.banner img,
+article img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.sport:hover img {
+  transform: scale(1.06);
+}
+.sport:after,
+.banner:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, #04060bfa);
+}
+.sport b,
+.sport small,
+.banner h1 {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 6%;
+  z-index: 1;
+  font-size: 22px;
+}
+.sport small {
+  bottom: auto;
+  top: 6%;
+  font-size: 12px;
+  background: #080b11bc;
+  padding: 4px 10px;
+  border-radius: 20px;
+  width: fit-content;
+}
+.banner {
+  aspect-ratio: 3;
+  margin: 22px 0;
+}
+section,
+article,
+aside,
+dialog,
+footer,
+#notice {
+  background: var(--surface);
+  padding: 22px;
+  border: var(--border);
+  border-radius: 14px;
+  color: var(--ink);
+}
+section {
+  margin: 6px 0;
+}
+.steps section {
+  flex: 1;
+}
+article {
+  padding: 0;
+  overflow: hidden;
+}
+article img {
+  height: 220px;
+}
+article section {
+  border: none;
+  margin: 0;
+}
+#filters {
+  margin: 32px 0;
+}
+footer {
+  border-radius: 0;
+  padding: 36px 0;
+}
+#bot,
+aside,
+#notice {
+  position: fixed;
+  bottom: 36px;
+  right: 32px;
+  z-index: 4;
+  box-shadow: 0 10px 35px var(--shadow);
+}
+#bot {
+  border-radius: 50%;
+  font-size: 26px;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+}
+aside {
+  width: min(380px, 90vw);
+}
+#messages {
+  height: 40vh;
+  overflow: auto;
+  margin-bottom: 14px;
+}
+#messages section {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: var(--reply);
+  margin-right: 15%;
+}
+#messages .mine {
+  background: var(--purple);
+  margin: 10px 0 10px 15%;
+}
+dialog {
+  width: 480px;
+}
+dialog button {
+  margin: 5px;
+}
+dialog::backdrop {
+  background: #000a;
+}
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 68vh;
+}
+.auth img {
+  width: 80%;
+}
+.auth form {
+  width: min(440px, 95%);
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+.auth a {
+  text-align: center;
+}
+.auth h1 {
+  margin: 0 0 16px;
+}
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero img {
+    height: 360px;
+  }
+  nav div {
+    gap: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .hero,
+  .steps,
+  #filters,
+  nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+  }
+  .hero img,
+  .auth form {
+    width: 100%;
+  }
+  .auth {
+    display: block;
+  }
+  .auth img {
+    display: none;
+  }
+  .sport b {
+    font-size: 16px;
+  }
+  nav div:first-of-type {
+    order: 3;
+    width: 100%;
+  }
+  .steps section {
+    flex-basis: 100%;
+  }
+  .banner {
+    aspect-ratio: 1.6;
+  }
+  h2 {
+    font-size: 21px;
+  }
+}
+nav .brand.active {
+  border: 0;
+}
+#bot svg {
+  vertical-align: middle;
+}
+
+html[data-theme="light"] body {
+  color-scheme: light;
+  --page: #f7f8fc;
+  --ink: #191d29;
+  --surface: #fff;
+  --reply: var(--page);
+  --field: #fff;
+  --accent: #540ff5;
+  --purple: #510df5;
+  --muted: #586174;
+  --border: 1px solid #e1e5ee;
+  --shadow: #1d125826;
+}
+.brand {
+  color: var(--accent);
+}
+#messages .mine,
+.outline:hover {
+  color: white;
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+[data-theme="light"] .hero .outline:not(:hover) {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: transparent;
+}
+[data-theme="light"] #chat input {
+  background: var(--page);
+}
+nav .actions {
+  gap: 14px;
+}
+#theme {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--border);
+}
+#theme:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+#theme:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.moon,
+[data-theme="light"] .sun {
+  display: none;
+}
+[data-theme="light"] .moon {
+  display: inline;
+}

@@ -9,7 +9,9 @@ class ErrorDialog {
       context: context,
       dialogType: DialogType.error,
       headerAnimationLoop: false,
-      btnOkColor: ColorsManger.primary,
+      btnOkColor: context.palette.primary,
+      buttonsTextStyle:
+          TextStyle(color: Theme.of(context).colorScheme.onPrimary),
       animType: AnimType.rightSlide,
       title: StringsManger.error,
       desc: message,
@@ -22,7 +24,9 @@ class ErrorDialog {
       context: context,
       dialogType: DialogType.info,
       headerAnimationLoop: false,
-      btnOkColor: ColorsManger.primary,
+      btnOkColor: context.palette.primary,
+      buttonsTextStyle:
+          TextStyle(color: Theme.of(context).colorScheme.onPrimary),
       animType: AnimType.rightSlide,
       title: title,
       desc: message,

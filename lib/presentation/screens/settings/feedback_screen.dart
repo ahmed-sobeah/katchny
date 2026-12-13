@@ -120,7 +120,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       body: SafeArea(
           child: ListView(padding: REdgeInsets.all(20), children: [
         Text('Your feedback helps us improve KATCHNY.',
-            style: AppStyles.subtitle),
+            style: AppStyles.subtitle(context)),
         SizedBox(height: 16.h),
         DropdownButtonFormField<String>(
           initialValue: _topic,

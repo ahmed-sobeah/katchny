@@ -1,4 +1,4 @@
-﻿import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -57,12 +57,12 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
   }
 
   Widget _buildDivider() =>
-      Divider(color: ColorsManger.border, height: 48.h, thickness: 1);
+      Divider(color: context.palette.border, height: 48.h, thickness: 1);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsManger.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -75,12 +75,12 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                     SizedBox(height: 24.h),
                     Text(
                       StringsManger.personalInformation,
-                      style: AppStyles.label.copyWith(fontSize: 16.sp),
+                      style: AppStyles.label(context).copyWith(fontSize: 16.sp),
                     ),
                     SizedBox(height: 24.h),
                     Text(
                       StringsManger.whatIsYourGender,
-                      style: AppStyles.title,
+                      style: AppStyles.title(context),
                     ),
                     SizedBox(height: 16.h),
                     Row(
@@ -105,7 +105,8 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                       ],
                     ),
                     _buildDivider(),
-                    Text(StringsManger.howOldAreYou, style: AppStyles.title),
+                    Text(StringsManger.howOldAreYou,
+                        style: AppStyles.title(context)),
                     SizedBox(height: 16.h),
                     AgeWheel(
                       age: _age,
@@ -114,7 +115,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                     _buildDivider(),
                     Text(
                       StringsManger.currentFitnessLevel,
-                      style: AppStyles.title,
+                      style: AppStyles.title(context),
                     ),
                     SizedBox(height: 12.h),
                     RadioOptionTile(
@@ -154,4 +155,3 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
     );
   }
 }
-

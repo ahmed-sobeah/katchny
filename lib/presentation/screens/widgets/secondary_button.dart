@@ -21,14 +21,15 @@ class SecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: ColorsManger.primary),
+          side: BorderSide(color: context.palette.primary),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
           ),
         ),
         child: Text(
           label,
-          style: AppStyles.button.copyWith(color: ColorsManger.primary),
+          style: AppStyles.button(context)
+              .copyWith(color: context.palette.primary),
         ),
       ),
     );

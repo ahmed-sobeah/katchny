@@ -10,13 +10,13 @@ class PasswordRules extends StatelessWidget {
 
   final String password;
 
-  Widget _rule(String text, bool satisfied) {
+  Widget _rule(BuildContext context, String text, bool satisfied) {
     return Padding(
       padding: REdgeInsets.only(top: 4),
       child: Text(
         '• $text',
-        style: AppStyles.error.copyWith(
-          color: satisfied ? ColorsManger.success : ColorsManger.error,
+        style: AppStyles.error(context).copyWith(
+          color: satisfied ? context.palette.success : context.palette.error,
         ),
       ),
     );
@@ -27,8 +27,9 @@ class PasswordRules extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _rule(StringsManger.ruleLength, PasswordValidation.hasMinLength(password)),
-        _rule(StringsManger.ruleSpecial,
+        _rule(context, StringsManger.ruleLength,
+            PasswordValidation.hasMinLength(password)),
+        _rule(context, StringsManger.ruleSpecial,
             PasswordValidation.hasSpecialChar(password)),
       ],
     );
