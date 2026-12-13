@@ -1,30 +1,51 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:katchny/main.dart';
+import 'package:katchny/core/utils/routes_manger.dart';
+import 'package:katchny/database_manger/model/user_dm.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('Edit Profile returns the Boolean result expected by Settings', () {
+    final previousUser = UserDm.currentUser;
+    addTearDown(() => UserDm.currentUser = previousUser);
+    const settings = RouteSettings(name: RoutesManger.editProfile);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    UserDm.currentUser = UserDm(
+      id: 'client-id',
+      firstName: 'Test',
+      lastName: 'Client',
+      email: 'client@example.com',
+    );
+    expect(RoutesManger.router(settings), isA<MaterialPageRoute<bool>>());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    UserDm.currentUser = null;
+    expect(RoutesManger.router(settings), isA<MaterialPageRoute<bool>>());
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('New profiles start as clients and require personal information', () {
+    final profile = UserDm(
+      id: 'client-id',
+      firstName: 'Test',
+      lastName: 'Client',
+      email: 'client@example.com',
+    );
+
+    final restored = UserDm.fromFireStore(profile.toFireStore());
+    expect(restored.role, UserDm.roleClient);
+    expect(restored.needsPersonalInfo, isTrue);
+    expect(RoutesManger.homeFor(restored), RoutesManger.home);
+  });
+
+  test('Stored coach and admin roles resolve to their own routes', () {
+    final profile = UserDm(
+      id: 'staff-id',
+      firstName: 'Test',
+      lastName: 'Staff',
+      email: 'staff@example.com',
+      role: UserDm.roleCoach,
+    );
+
+    expect(RoutesManger.homeFor(profile), RoutesManger.coachHome);
+    profile.role = UserDm.roleAdmin;
+    expect(RoutesManger.homeFor(profile), RoutesManger.adminHome);
   });
 }

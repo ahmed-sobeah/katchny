@@ -1,13 +1,15 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:katchny/core/utils/supabase_manger.dart';
-import 'package:katchny/my_app/my_app.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:katchny/firebase_options.dart';
+import 'package:katchny/my_app/startup_app.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Supabase.initialize(
-    url: SupabaseManger.url,
-    anonKey: SupabaseManger.anonKey,
+Future<FirebaseApp> _initializeFirebase() async {
+  return Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(const MyApp());
+}
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(StartupApp(initialization: _initializeFirebase()));
 }

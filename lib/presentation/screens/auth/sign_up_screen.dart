@@ -1,3 +1,6 @@
+import 'package:katchny/database_manger/model/user_dm.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:katchny/config/app_styles.dart';
@@ -6,15 +9,12 @@ import 'package:katchny/core/utils/email_validation.dart';
 import 'package:katchny/core/utils/password_validation.dart';
 import 'package:katchny/core/utils/routes_manger.dart';
 import 'package:katchny/core/utils/strings_manger.dart';
-import 'package:katchny/core/utils/supabase_manger.dart';
-import 'package:katchny/presentation/screens/auth/verify_args.dart';
 import 'package:katchny/presentation/screens/widgets/auth_back_button.dart';
 import 'package:katchny/presentation/screens/widgets/custom_text_field.dart';
 import 'package:katchny/presentation/screens/widgets/error_dialog.dart';
 import 'package:katchny/presentation/screens/widgets/password_rules.dart';
 import 'package:katchny/presentation/screens/widgets/primary_button.dart';
 import 'package:katchny/presentation/screens/widgets/social_login_row.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -66,28 +66,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
     setState(() => _loading = true);
     final String email = _emailController.text.trim();
     try {
-      final response = await SupabaseManger.client.auth.signUp(
+      final firstName = _firstNameController.text.trim();
+      final lastName = _lastNameController.text.trim();
+      final credential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
         password: _passwordController.text,
-        data: {
-          'first_name': _firstNameController.text.trim(),
-          'last_name': _lastNameController.text.trim(),
-        },
       );
+      final user = credential.user!;
+      await user.updateDisplayName('$firstName $lastName');
+      final profile = UserDm(
+        id: user.uid,
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+      );
+      await FirebaseFirestore.instance
+          .collection(UserDm.collectionName)
+          .doc(user.uid)
+          .set(profile.toFireStore());
       if (!mounted) return;
-      if (response.session != null) {
-        // Email confirmation is turned off in Supabase: already signed in.
-        Navigator.pushReplacementNamed(context, RoutesManger.personalInfo);
-      } else {
-        Navigator.pushNamed(
-          context,
-          RoutesManger.verify,
-          arguments: VerifyArgs(email: email, type: OtpType.signup),
-        );
-      }
-    } on AuthException catch (e) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        RoutesManger.verify,
+        (_) => false,
+      );
+    } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-      ErrorDialog.show(context, e.message);
+      ErrorDialog.show(context, e.message ?? StringsManger.somethingWrong);
     } catch (e) {
       if (!mounted) return;
       ErrorDialog.show(context, StringsManger.somethingWrong);
@@ -98,7 +104,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _comingSoon() {
     ErrorDialog.showInfo(
-        context, StringsManger.comingSoon, StringsManger.socialSoon);
+      context,
+      StringsManger.comingSoon,
+      StringsManger.socialSoon,
+    );
   }
 
   @override
@@ -115,8 +124,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
               SizedBox(height: 16.h),
               const AuthBackButton(),
               SizedBox(height: 16.h),
-              Text(StringsManger.createYourAccount,
-                  style: AppStyles.screenTitle),
+              Text(
+                StringsManger.createYourAccount,
+                style: AppStyles.screenTitle,
+              ),
               SizedBox(height: 24.h),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,8 +187,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (_confirmController.text.isNotEmpty && !_passwordsMatch)
                 Padding(
                   padding: REdgeInsets.only(top: 4),
-                  child: Text(StringsManger.passwordMismatch,
-                      style: AppStyles.error),
+                  child: Text(
+                    StringsManger.passwordMismatch,
+                    style: AppStyles.error,
+                  ),
                 ),
               SizedBox(height: 24.h),
               PrimaryButton(
@@ -187,7 +200,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
               SizedBox(height: 24.h),
               Center(
-                child: Text(StringsManger.joinSocial, style: AppStyles.subtitle),
+                child: Text(
+                  StringsManger.joinSocial,
+                  style: AppStyles.subtitle,
+                ),
               ),
               SizedBox(height: 16.h),
               SocialLoginRow(

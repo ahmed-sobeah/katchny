@@ -1,3 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -6,7 +9,6 @@ import 'package:katchny/core/utils/assets_manger.dart';
 import 'package:katchny/core/utils/colors_manger.dart';
 import 'package:katchny/core/utils/routes_manger.dart';
 import 'package:katchny/core/utils/strings_manger.dart';
-import 'package:katchny/core/utils/supabase_manger.dart';
 import 'package:katchny/database_manger/model/user_dm.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,17 +34,8 @@ class _SplashScreenState extends State<SplashScreen> {
     super.dispose();
   }
 
-  Future<UserDm> readFromSupabase(String id) async {
-    final data = await SupabaseManger.client
-        .from(UserDm.tableName)
-        .select()
-        .eq('id', id)
-        .single();
-    return UserDm.fromJson(data);
-  }
-
   Future<void> _navigate() async {
-    final session = SupabaseManger.client.auth.currentSession;
+    final session = FirebaseAuth.instance.currentUser;
     if (session == null) {
       final prefs = await SharedPreferences.getInstance();
       if (!mounted) return;
@@ -54,13 +47,46 @@ class _SplashScreenState extends State<SplashScreen> {
       return;
     }
     try {
-      UserDm.currentUser = await readFromSupabase(session.user.id);
+      await session.reload();
+      final user = FirebaseAuth.instance.currentUser;
       if (!mounted) return;
-      Navigator.pushReplacementNamed(
+      if (user == null) {
+        Navigator.pushReplacementNamed(context, RoutesManger.signIn);
+        return;
+      }
+      if (!user.emailVerified) {
+        Navigator.pushReplacementNamed(context, RoutesManger.verify);
+        return;
+      }
+      await user.getIdToken(true);
+      final ref = FirebaseFirestore.instance
+          .collection(UserDm.collectionName)
+          .doc(user.uid);
+      UserDm.currentUser = await FirebaseFirestore.instance.runTransaction((
+        transaction,
+      ) async {
+        final snapshot = await transaction.get(ref);
+        final data = snapshot.data();
+        if (data != null) return UserDm.fromFireStore(data);
+        final names = (user.displayName ?? '').split(' ');
+        final profile = UserDm(
+          id: user.uid,
+          email: user.email ?? '',
+          firstName: names.first,
+          lastName: names.skip(1).join(' '),
+        );
+        transaction.set(ref, profile.toFireStore());
+        return profile;
+      });
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        RoutesManger.homeFor(UserDm.currentUser!),
+        UserDm.currentUser!.needsPersonalInfo
+            ? RoutesManger.personalInfo
+            : RoutesManger.homeFor(UserDm.currentUser!),
+        (_) => false,
       );
-    } catch (e) {
+    } on FirebaseException {
       if (!mounted) return;
       Navigator.pushReplacementNamed(context, RoutesManger.signIn);
     }

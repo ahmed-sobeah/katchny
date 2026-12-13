@@ -29,6 +29,9 @@ class MyApp extends StatelessWidget {
         ),
         onGenerateRoute: RoutesManger.router,
         initialRoute: RoutesManger.splash,
+        onGenerateInitialRoutes: (initialRoute) => [
+          RoutesManger.router(RouteSettings(name: initialRoute))!,
+        ],
       ),
     );
   }

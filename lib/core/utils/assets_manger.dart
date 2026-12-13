@@ -6,4 +6,21 @@ class AssetsManger {
   static const String facebook = '${base}facebook.png';
   static const String google = '${base}google.png';
   static const String apple = '${base}apple.png';
+
+  static const _catalogSports = {
+    'boxing',
+    'football',
+    'yoga',
+    'swimming',
+    'gymnastics'
+  };
+
+  static String? sportPhoto(String id) =>
+      _catalogSports.contains(id) ? '${base}sport-$id.png' : null;
+
+  static String? coachPhoto(String id) {
+    if (!id.startsWith('demo-')) return null;
+    final sport = id.substring(5);
+    return _catalogSports.contains(sport) ? '${base}coach-$sport.png' : null;
+  }
 }

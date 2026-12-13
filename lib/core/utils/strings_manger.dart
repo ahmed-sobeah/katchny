@@ -4,7 +4,8 @@ class StringsManger {
   static const String error = 'Error';
   static const String successful = 'Successful';
   static const String comingSoon = 'Coming soon';
-  static const String somethingWrong = 'Something went wrong. Please try again.';
+  static const String somethingWrong =
+      'Something went wrong. Please try again.';
   static const String profileNotFound =
       'We could not load your profile. Please try again.';
   static const String socialSoon = 'Social sign-in is coming soon.';
@@ -34,7 +35,8 @@ class StringsManger {
   static const String forgotPassword = 'Forgot Password';
   static const String createNewAccount = 'Create New Account';
   static const String or = 'or';
-  static const String joinSocial = 'Join With Your Favorite Social Media Accounts';
+  static const String joinSocial =
+      'Join With Your Favorite Social Media Accounts';
   static const String agreePrefix =
       "By signing in with an account, you agree to Katchny's ";
   static const String and = ' and ';
@@ -63,7 +65,8 @@ class StringsManger {
   static const String resendCode = 'Resend code';
 
   // Forgot / new password
-  static const String forgotDesc = 'Please enter your email to reset the password';
+  static const String forgotDesc =
+      'Please enter your email to reset the password';
   static const String resetPassword = 'Reset Password';
   static const String setNewPassword = 'Set a New Password';
   static const String newPasswordDesc =
@@ -78,11 +81,27 @@ class StringsManger {
   static const String female = 'Female';
   static const String male = 'Male';
   static const String howOldAreYou = 'How old are you?';
-  static const String currentFitnessLevel = 'What is your current fitness level?';
+  static const String currentFitnessLevel =
+      'What is your current fitness level?';
   static const String beginner = 'Beginner';
   static const String beginnerDesc = "I'm new to sports.";
   static const String intermediate = 'Intermediate';
   static const String intermediateDesc = 'I have some experience.';
   static const String advanced = 'Advanced';
   static const String advancedDesc = 'I train regularly.';
+  static const String aiCoachUnavailable =
+      'This feature is not available at the moment.';
+  static const String verifyEmailTitle = 'Verify your email';
+  static const String verifyEmailPrompt =
+      'Send a verification link to your email address.';
+  static const String verifyEmailSentPrompt =
+      'Open the link in your email, then return here and tap I verified my email.';
+  static const String sendVerificationEmail = 'Send verification email';
+  static const String resendVerificationEmail = 'Resend verification email';
+  static const String verifiedEmailAction = 'I verified my email';
+  static const String backToSignIn = 'Back to sign in';
+  static const String verificationEmailPending =
+      'Your email is still unverified. Open the link from the newest verification email and try again.';
+  static const String verificationSendLimit =
+      'There have been too many requests. Please wait before resending the link.';
 }

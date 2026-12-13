@@ -1,17 +1,17 @@
+﻿import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:katchny/config/app_styles.dart';
 import 'package:katchny/core/utils/colors_manger.dart';
 import 'package:katchny/core/utils/routes_manger.dart';
 import 'package:katchny/core/utils/strings_manger.dart';
-import 'package:katchny/core/utils/supabase_manger.dart';
 import 'package:katchny/database_manger/model/user_dm.dart';
 import 'package:katchny/presentation/screens/widgets/age_wheel.dart';
 import 'package:katchny/presentation/screens/widgets/error_dialog.dart';
 import 'package:katchny/presentation/screens/widgets/gender_card.dart';
 import 'package:katchny/presentation/screens/widgets/primary_button.dart';
 import 'package:katchny/presentation/screens/widgets/radio_option_tile.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PersonalInfoScreen extends StatefulWidget {
   const PersonalInfoScreen({super.key});
@@ -26,34 +26,28 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
   String _level = 'beginner';
   bool _loading = false;
 
-  Future<UserDm> readFromSupabase(String id) async {
-    final data = await SupabaseManger.client
-        .from(UserDm.tableName)
-        .select()
-        .eq('id', id)
-        .single();
-    return UserDm.fromJson(data);
-  }
-
   Future<void> _save() async {
     setState(() => _loading = true);
     try {
-      final String userId = SupabaseManger.client.auth.currentUser!.id;
-      await SupabaseManger.client.from(UserDm.tableName).update({
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) return;
+      final ref = FirebaseFirestore.instance
+          .collection(UserDm.collectionName)
+          .doc(user.uid);
+      await ref.update({
         'gender': _gender,
         'age': _age,
         'fitness_level': _level,
-      }).eq('id', userId);
-      UserDm.currentUser = await readFromSupabase(userId);
+      });
       if (!mounted) return;
       Navigator.pushNamedAndRemoveUntil(
         context,
-        RoutesManger.homeFor(UserDm.currentUser!),
+        RoutesManger.splash,
         (route) => false,
       );
-    } on PostgrestException catch (e) {
+    } on FirebaseException catch (e) {
       if (!mounted) return;
-      ErrorDialog.show(context, e.message);
+      ErrorDialog.show(context, e.message ?? StringsManger.somethingWrong);
     } catch (e) {
       if (!mounted) return;
       ErrorDialog.show(context, StringsManger.somethingWrong);
@@ -79,11 +73,15 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(height: 24.h),
-                    Text(StringsManger.personalInformation,
-                        style: AppStyles.label.copyWith(fontSize: 16.sp)),
+                    Text(
+                      StringsManger.personalInformation,
+                      style: AppStyles.label.copyWith(fontSize: 16.sp),
+                    ),
                     SizedBox(height: 24.h),
-                    Text(StringsManger.whatIsYourGender,
-                        style: AppStyles.title),
+                    Text(
+                      StringsManger.whatIsYourGender,
+                      style: AppStyles.title,
+                    ),
                     SizedBox(height: 16.h),
                     Row(
                       children: [
@@ -114,8 +112,10 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                       onChanged: (value) => setState(() => _age = value),
                     ),
                     _buildDivider(),
-                    Text(StringsManger.currentFitnessLevel,
-                        style: AppStyles.title),
+                    Text(
+                      StringsManger.currentFitnessLevel,
+                      style: AppStyles.title,
+                    ),
                     SizedBox(height: 12.h),
                     RadioOptionTile(
                       title: StringsManger.beginner,
@@ -154,3 +154,4 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
     );
   }
 }
+

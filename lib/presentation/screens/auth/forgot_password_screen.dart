@@ -1,17 +1,14 @@
+﻿import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:katchny/config/app_styles.dart';
 import 'package:katchny/core/utils/colors_manger.dart';
 import 'package:katchny/core/utils/email_validation.dart';
-import 'package:katchny/core/utils/routes_manger.dart';
 import 'package:katchny/core/utils/strings_manger.dart';
-import 'package:katchny/core/utils/supabase_manger.dart';
-import 'package:katchny/presentation/screens/auth/verify_args.dart';
 import 'package:katchny/presentation/screens/widgets/auth_back_button.dart';
 import 'package:katchny/presentation/screens/widgets/custom_text_field.dart';
 import 'package:katchny/presentation/screens/widgets/error_dialog.dart';
 import 'package:katchny/presentation/screens/widgets/primary_button.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -41,16 +38,24 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     setState(() => _loading = true);
     final String email = _emailController.text.trim();
     try {
-      await SupabaseManger.client.auth.resetPasswordForEmail(email);
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
       if (!mounted) return;
-      Navigator.pushNamed(
+      ErrorDialog.showInfo(
         context,
-        RoutesManger.verify,
-        arguments: VerifyArgs(email: email, type: OtpType.recovery),
+        'Check your email',
+        'If an account exists for this address, you will receive a password reset link.',
       );
-    } on AuthException catch (e) {
+    } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-      ErrorDialog.show(context, e.message);
+      if (e.code == 'user-not-found') {
+        ErrorDialog.showInfo(
+          context,
+          'Check your email',
+          'If an account exists for this address, you will receive a password reset link.',
+        );
+      } else {
+        ErrorDialog.show(context, e.message ?? StringsManger.somethingWrong);
+      }
     } catch (e) {
       if (!mounted) return;
       ErrorDialog.show(context, StringsManger.somethingWrong);
@@ -89,8 +94,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               PrimaryButton(
                 label: StringsManger.resetPassword,
                 isLoading: _loading,
-                onPressed:
-                    EmailValidation.isValid(_emailController.text) ? _reset : null,
+                onPressed: EmailValidation.isValid(_emailController.text)
+                    ? _reset
+                    : null,
               ),
             ],
           ),

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "502779394913",
+    "project_id": "katchny-firebase",
+    "storage_bucket": "katchny-firebase.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502779394913:android:7b2c68d8cdc7456ce36320",
+        "android_client_info": {
+          "package_name": "com.example.katchny"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTweIINVP6ROmKOBGXmkb3xbYo3xZn9Co"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
